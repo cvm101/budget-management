@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Budget Form - Budget Management System</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="mb-1">
+                                <i class="fas fa-chart-pie me-2 text-primary"></i>
+                                <span th:text="${budget.id} ? 'Edit Budget' : 'Create Budget'"></span>
+                            </h2>
+                            <p class="text-muted mb-0">Set up spending limits for your categories</p>
+                        </div>
+                        <a th:href="@{/budgets}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Budgets
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Form -->
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <form th:action="@{/budgets/save}" th:object="${budget}" method="post">
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-tag me-1"></i>Budget Name *
+                                </label>
+                                <input type="text" class="form-control" th:field="*{name}"
+                                       id="name" placeholder="Enter budget name" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="category" class="form-label">
+                                        <i class="fas fa-tags me-1"></i>Category *
+                                    </label>
+                                    <select class="form-select" th:field="*{category.id}" id="category" required>
+                                        <option value="">Select Category</option>
+                                        <option th:each="category : ${categories}"
+                                                th:value="${category.id}"
+                                                th:text="${category.name}">
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="allocatedAmount" class="form-label">
+                                        <i class="fas fa-dollar-sign me-1"></i>Allocated Amount *
+                                    </label>
+                                    <input type="number" class="form-control" th:field="*{allocatedAmount}"
+                                           id="allocatedAmount" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="startDate" class="form-label">
+                                        <i class="fas fa-calendar-alt me-1"></i>Start Date *
+                                    </label>
+                                    <input type="date" class="form-control" th:field="*{startDate}"
+                                           id="startDate" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="endDate" class="form-label">
+                                        <i class="fas fa-calendar-check me-1"></i>End Date *
+                                    </label>
+                                    <input type="date" class="form-control" th:field="*{endDate}"
+                                           id="endDate" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="description" class="form-label">
+                                    <i class="fas fa-align-left me-1"></i>Description
+                                </label>
+                                <textarea class="form-control" th:field="*{description}"
+                                          id="description" rows="3"
+                                          placeholder="Enter budget description (optional)"></textarea>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a th:href="@{/budgets}" class="btn btn-secondary me-md-2">
+                                    <i class="fas fa-times me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Save Budget
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
